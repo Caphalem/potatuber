@@ -184,9 +184,10 @@ if __name__ == "__main__":
         base_url=config.brain.base_url,
         model=config.brain.model,
         system_prompt=config.character.system_prompt,
-        max_history_chars=config.brain.max_history
+        max_history=config.brain.max_history
     )
 
     text = " ".join(sys.argv[1:]) or "Hello! Who are you?"
-    for sentence in brain.think(text):
-        print(f"🥔 {sentence}")
+    for kind, item in brain.think(text, None):
+        if kind == "say":
+            print(f"🥔 {item}")
